@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="productos-titulo-pagina">Productos - Artesanías Conchita</title>
+    <link rel="stylesheet" href="estilos.css">
+    <style>
+        /*
+        * ESTILOS GENERALES Y DE MODO OSCURO
+        */
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0 40px 40px 40px; /* Margen de los lados y abajo, pero 0 arriba para que suba */
+            margin-top: 10px; /* ¡Ajuste clave aquí para subir el contenido! */
+            padding: 0; /* Aseguramos que no haya padding extra en el body */
+            background-color: #fadadd; /* Color de fondo por defecto del body (rosado claro) */
+            color: #000;
+        }
+
+        body.modo-oscuro {
+            background-color: #121212;
+            color: #f0f0f0;
+        }
+
+        body.modo-oscuro a {
+            color: #fbcba4;
+        }
+
+        body.modo-oscuro nav a {
+            background-color: #444;
+            color: white;
+        }
+
+        body.modo-oscuro nav a:hover {
+            background-color: #666;
+        }
+
+        body.modo-oscuro nav a.active {
+            background-color: #888;
+        }
+
+        body.modo-oscuro header {
+            background-color: #1e1e1e;
+        }
+
+        /*
+        * CONTENEDOR PARA LOS BOTONES DE MODO/IDIOMA
+        */
+        #controles-superiores {
+            display: flex;
+            justify-content: flex-end; /* Alinea los botones a la derecha */
+            align-items: center;
+            padding: 10px 0px; /* Reducido para subirlos, sin padding a los lados */
+            gap: 15px;
+            /* background-color: #fadadd; */ /* Eliminado el fondo rosa */
+            border-radius: 5px;
+            margin-bottom: 20px; /* Espacio debajo del contenedor */
+            margin-top: 0; /* Subir más arriba */
+            margin-right: 40px; /* Ajuste para el margen del body */
+            width: 100%; /* Asegura que ocupe el ancho disponible para alinear a la derecha */
+            box-sizing: border-box; /* Para que el padding no añada al ancho */
+            position: relative; /* Para que margin-top sea efectivo */
+            left: 0; /* Asegura que no haya desplazamiento inesperado */
+            top: 0; /* Asegura que no haya desplazamiento inesperado */
+            z-index: 10; /* Para asegurar que esté encima de otros elementos si hay superposición */
+        }
+
+        body.modo-oscuro #controles-superiores {
+            /* background-color: #121212; */ /* Fondo del body en modo oscuro para el contenedor superior (también eliminado) */
+        }
+
+        /*
+        * ESTILOS PARA LOS BOTONES DE MODO OSCURO Y EL SELECTOR DE IDIOMA
+        */
+        #modo-oscuro-toggle,
+        #idioma {
+            cursor: pointer;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            background-color: #ffffff; /* Fondo BLANCO para los botones en MODO CLARO */
+            color: #444;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1); /* Sombra para los botones */
+        }
+
+        /* Estilos específicos para el span dentro del botón de modo oscuro */
+        #modo-oscuro-toggle #modo-oscuro-toggle-text {
+            display: flex;
+            align-items: center;
+            gap: 5px; /* Espacio entre el ícono y el texto */
+        }
+
+        #modo-oscuro-toggle:hover,
+        #idioma:hover {
+            background-color: #ffd8a9;
+        }
+
+        body.modo-oscuro #modo-oscuro-toggle,
+        body.modo-oscuro #idioma {
+            background-color: #444; /* Mismo color que los botones de navegación en modo oscuro */
+            color: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.4); /* Sombra más pronunciada en modo oscuro */
+        }
+
+        body.modo-oscuro #modo-oscuro-toggle:hover,
+        body.modo-oscuro #idioma:hover {
+            background-color: #666;
+        }
+
+        /*
+        * ESTILOS PARA EL HEADER (SE DESPLAZARÁ CON EL SCROLL)
+        * Contendrá el logo y la navegación.
+        * NO tiene 'position: fixed'.
+        */
+        header {
+            background-color: #f0f0f0; /* Fondo blanco para toda la barra del header */
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05); /* Sombra sutil para destacarlo */
+            display: flex;
+            justify-content: space-between; /* Espacia el logo/título y la navegación */
+            align-items: center;
+            padding: 10px 20px; /* Padding interno del header */
+            box-sizing: border-box; /* Importante para que el padding no añada ancho extra */
+            margin-bottom: 20px; /* Un poco de margen inferior para separar del contenido */
+        }
+
+        /*
+        * ESTILOS PARA LA NAVEGACIÓN DENTRO DEL HEADER
+        */
+        nav {
+            display: flex;
+            align-items: center; /* Alinea los elementos de navegación a la misma altura */
+            gap: 5px; /* Espacio entre los enlaces de navegación */
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #444;
+            background-color: #fadadd; /* Color rosado claro para los botones de navegación */
+            padding: 10px 15px;
+            margin-left: 5px;
+            border-radius: 5px;
+            font-weight: bold;
+            white-space: nowrap; /* Evita que los enlaces se rompan en varias líneas */
+        }
+
+        nav a:hover {
+            background-color: #ffd8a9;
+        }
+
+        nav a.active {
+            background-color: #e0b0b0;
+        }
+
+        /*
+        * OTROS ESTILOS DE LA PÁGINA (TU CÓDIGO EXISTENTE)
+        */
+        h1 {
+            margin: 0; /* Eliminar margen para mejor control dentro del flex de header */
+            font-size: 24px;
+        }
+
+        main {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: stretch; /* Ensures all product cards in a row have the same height */
+            margin-top: 0; /* No se necesita margen superior especial */
+            gap: 30px;
+        }
+
+        .filtros {
+            text-align: center;
+            margin-bottom: 20px;
+            margin-top: 20px; /* Para dar espacio después del header */
+        }
+
+        .filtros select,
+        .filtros input {
+            padding: 10px;
+            margin: 0 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            width: 200px;
+        }
+
+        /* Removed .galeria-productos CSS as main handles flex properties */
+
+        .producto {
+            width: 250px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            padding: 10px;
+            text-align: center;
+            background-color: #fff7f0; /* This is the background that will stretch */
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex; /* Make the product card itself a flex container */
+            flex-direction: column; /* Stack its children (img, h3, p) vertically */
+            justify-content: space-between; /* Pushes content to top/bottom, distributing space */
+        }
+
+        .producto img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        .producto h3 {
+            margin-top: 10px;
+            font-size: 1.2em;
+            color: #333;
+        }
+
+        .producto p {
+            font-size: 0.95em;
+            color: #666;
+            margin-top: 5px;
+            text-align: justify;
+            flex-grow: 1; /* This makes the paragraph fill all available vertical space */
+        }
+
+        footer {
+            text-align:center;
+            margin-top:30px;
+            padding-bottom: 20px;
+        }
+
+        /*
+        * MEDIA QUERIES PARA RESPONSIVIDAD
+        */
+        @media (max-width: 900px) {
+            #controles-superiores {
+                flex-direction: column; /* Apila los botones en móviles */
+                align-items: flex-end; /* Alinea los botones a la derecha cuando están apilados */
+                width: 100%; /* Ocupa todo el ancho disponible */
+                box-sizing: border-box;
+                margin-right: 0; /* Ajuste para pantallas pequeñas */
+                padding: 10px 20px; /* Vuelve a añadir padding a los lados para pantallas pequeñas */
+            }
+            #controles-superiores button,
+            #controles-superiores select {
+                width: 100%; /* Ocupa todo el ancho disponible en columna */
+                text-align: center; /* Centra el texto en los botones */
+            }
+            header {
+                flex-direction: column; /* Apila el logo/título y la navegación */
+                align-items: flex-start; /* Alinea los elementos a la izquierda al apilar */
+                padding-bottom: 5px;
+            }
+            nav {
+                flex-direction: column; /* Apila los enlaces de navegación */
+                width: 100%;
+                margin-top: 10px;
+                align-items: flex-start;
+            }
+            nav a {
+                width: calc(100% - 30px); /* Ajusta el ancho para el padding */
+                text-align: left;
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div id="controles-fijos">
+    <div class="modo-switcher-group">
+        <label for="modo-oscuro-toggle" id="label-cambiar-modo">
+            <span id="label-cambiar-modo-icon">🔄</span> <span id="label-cambiar-modo-text">Cambiar modo</span> </label>
+
+        <button id="modo-oscuro-toggle">
+            <span id="modo-display-icon">☀️</span> <span id="modo-display-text">Modo Claro</span> </button>
+    </div>
+
+    <div class="idioma-switcher-group">
+        <label for="idioma" id="label-idioma">🌐 Idioma:</label>
+        <select id="idioma">
+            <option value="es">Español</option>
+            <option value="en">English</option>
+        </select>
+    </div>
+</div>
+
+<header>
+    <div style="display: flex; align-items: center;">
+        <img src="img/logo.png" alt="Logo de Artesanías Conchita" style="width: 120px; margin-right: 10px;">
+        <h1 style="margin: 0; font-size: 24px;"><span id="nombre-empresa-header">Artesanías Conchita</span></h1>
+    </div>
+    <nav>
+        <a href="index.html" id="nav-inicio">Inicio</a>
+        <a href="historia.html" id="nav-historia">Historia</a>
+        <a href="productos.html" id="nav-productos" class="active">Productos</a>
+        <a href="contacto.html" id="nav-contacto">Contacto</a>
+        <a href="preguntas.html" id="nav-preguntas">Preguntas</a>
+    </nav>
+</header>
+
+<h2 id="productos-seccion-titulo" style="text-align: center; margin-top: 20px;">Productos</h2>
+
+<div class="filtros">
+    <select id="categoria">
+        <option value="todas" id="filtro-todas">Todas las categorías</option>
+        <option value="vestidos" id="filtro-vestidos">Vestidos</option>
+        <option value="llaveros" id="filtro-llaveros">Llaveros</option>
+        <option value="gorras" id="filtro-gorras">Gorras</option>
+    </select>
+
+    <input type="text" id="buscador" placeholder="Buscar productos...">
+</div>
+
+<main>
+     <div class="producto" data-categoria="vestidos">
+        <img src="img/productos/producto1.jpeg" alt="Vestido típico salvadoreño">
+        <h3 id="producto1">Vestido típico salvadoreño</h3>
+        <p id="producto1-desc">Luce la herencia de El Salvador con este hermoso vestido, que resalta los colores de nuestra bandera y el espíritu de nuestra gente. Decorado con delicados encajes y escudos que nos unen, es ideal para ocasiones especiales o para llevar el orgullo de nuestra tierra. Una prenda que conecta con la identidad cultural salvadoreña.</p>
+     </div>
+     
+     <div class="producto" data-categoria="llaveros">
+        <img src="img/productos/producto2.jpeg" alt="Colibrí Artesanal de Cuentas">
+        <h3 id="producto2">Colibrí Artesanal de Cuentas</h3>
+        <p id="producto2-desc">Hermosa figura de colibrí elaborada a mano con pequeñas cuentas vibrantes, reflejando una técnica artesanal centroamericana. Cada pieza es única, destacando el talento de los artesanos. Ideal como adorno decorativo para el hogar, llavero o para personalizar bolsos, llevando la esencia de la tradición y el arte local.</p>
+     </div>
+
+     <div class="producto" data-categoria="gorras">
+        <img src="img/productos/producto3.jpeg" alt="Gorra estilo artesanal con diseño taurino">
+        <h3 id="producto3">Gorra estilo artesanal con diseño taurino</h3>
+        <p id="producto3-desc">Esta gorra presenta un diseño único. Su frente de tejido tipo rafia o paja luce un bordado con "El Salvador" y el escudo nacional. La visera está decorada con una cabeza de toro y una herradura. La parte trasera es de malla negra, ofreciendo transpirabilidad. Un accesorio versátil y con personalidad.</p>
+     </div>
+
+     <div class="producto" data-categoria="vestidos">
+        <img src="img/productos/producto4.jpeg" alt="Vestido Infantil Típico Salvadoreño">
+        <h3 id="producto4">Vestido Infantil Típico Salvadoreño</h3>
+        <p id="producto4-desc">Este encantador vestido infantil azul, de estilo típico salvadoreño, presenta bordados blancos florales en escote y falda, reflejando la tradición textil. La parte superior es fruncida para un ajuste cómodo; la falda, con encaje y ojales, brinda un movimiento grácil. Perfecto para celebraciones o para que las pequeñas luzcan un atuendo auténtico y lleno de alegría.</p>
+     </div>
+
+     <div class="producto" data-categoria="llaveros">
+        <img src="img/productos/producto5.jpeg" alt="Llavero Delfín de Cuentas Artesanal Salvadoreño">
+        <h3 id="producto5"> Llavero Delfín de Cuentas Artesanal Salvadoreño</h3>
+        <p id="producto5-desc">Llamativo llavero de delfín hecho a mano con pequeñas cuentas azules, blancas y plateadas, siguiendo la tradición artesanal salvadoreña. Cada cuenta ensartada crea una figura detallada y brillante. Es un accesorio funcional y decorativo, ideal para llaves, bolsos o mochilas, un pequeño obsequio que lleva la creatividad y el arte manual de El Salvador.</p>
+     </div>
+
+     <div class="producto" data-categoria="vestidos">
+        <img src="img/productos/producto7.jpeg" alt="Vestido de Danza Folklórica Salvadoreña">
+        <h3 id="producto6">Vestido de Danza Folklórica Salvadoreña</h3>
+        <p id="producto6-desc">Este vistoso vestido de danza folklórica azul satinado es ideal para presentaciones y eventos culturales de El Salvador. Con escote elástico con volantes y encajes blancos, añade elegancia. Su falda amplia, con múltiples capas de encaje, está diseñada para un volumen impresionante y un movimiento fluido y espectacular, realzando la belleza y la pasión de las tradiciones locales.</p>
+     </div>
+</main>
+
+<footer>
+    <p id="footer-productos">© 2025 Artesanías Conchita</p>
+</footer>
+
+<script src="filtros.js"></script>
+<script src="funciones.js"></script>
+
+</body>
+</html>
